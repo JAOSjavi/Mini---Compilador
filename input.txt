@@ -1,0 +1,13 @@
+// Ejemplo principal del lenguaje de iluminación domótica
+// Explicar las funciones del lenguaje - La entrada luego gramatica, mostrar tokens, arboles, semantica, codigo final. 
+luz sala;
+luz cocina;
+sensor temperatura = 10;
+sensor movimiento = 1;
+
+cuando temperatura < 15 y movimiento == 1:
+    encender sala;
+    encender cocina;
+    esperar 10s;
+    apagar cocina;
+    ajustar sala a 50%;

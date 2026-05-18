@@ -1,0 +1,4 @@
+luz terraza;
+sensor exterior;
+cuando exterior > 80:
+apagar terraza;

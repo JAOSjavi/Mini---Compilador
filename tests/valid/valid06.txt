@@ -1,0 +1,6 @@
+// Test 06 - Comparador <= (menor o igual)
+luz comedor;
+sensor temperatura;
+cuando temperatura <= 18:
+    encender comedor;
+    esperar 3s;

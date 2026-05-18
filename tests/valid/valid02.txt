@@ -1,0 +1,5 @@
+luz cocina;
+sensor luminosidad;
+cuando luminosidad < 30:
+encender cocina;
+esperar 5s;

@@ -1,0 +1,5 @@
+luz pasillo;
+sensor movimiento;
+cuando movimiento == 1:
+encender pasillo;
+esperar 2s;

@@ -1,0 +1,6 @@
+luz estudio;
+luz oficina;
+sensor ambiente;
+cuando ambiente < 15:
+encender estudio;
+encender oficina;

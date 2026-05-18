@@ -1,0 +1,3 @@
+// Error semantico: 'sala' declarada dos veces
+luz sala;
+luz sala;

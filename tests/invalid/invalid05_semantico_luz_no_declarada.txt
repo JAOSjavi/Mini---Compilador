@@ -1,0 +1,3 @@
+sensor ambiente;
+cuando ambiente < 20:
+encender sala;

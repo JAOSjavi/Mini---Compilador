@@ -1,0 +1,5 @@
+// Error sintactico: 'prender' no es una accion valida del lenguaje
+luz sala;
+sensor ambiente;
+cuando ambiente < 20:
+    prender sala;

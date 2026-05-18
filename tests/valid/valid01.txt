@@ -1,0 +1,4 @@
+luz sala;
+sensor luz_ambiente;
+cuando luz_ambiente < 20:
+encender sala;

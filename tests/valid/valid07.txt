@@ -1,0 +1,5 @@
+// Test 07 - Comparador >= (mayor o igual)
+luz terraza;
+sensor calor;
+cuando calor >= 35:
+    apagar terraza;

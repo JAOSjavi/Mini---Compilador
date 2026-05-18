@@ -1,0 +1,3 @@
+luz sala;
+cuando ambiente < 20
+encender sala;

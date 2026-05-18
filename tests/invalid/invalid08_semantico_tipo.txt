@@ -1,0 +1,6 @@
+// Error semantico: 'ambiente' esta declarado como luz, no como sensor
+// No puede usarse en una condicion
+luz sala;
+luz ambiente;
+cuando ambiente < 20:
+    encender sala;

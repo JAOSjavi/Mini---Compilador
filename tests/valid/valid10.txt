@@ -1,0 +1,6 @@
+// Test 10 - Condicion OR (o) + accion ajustar brillo
+luz lampara;
+sensor hora;
+cuando hora < 8 o hora >= 22:
+    encender lampara;
+    ajustar lampara a 40%;

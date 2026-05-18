@@ -1,0 +1,7 @@
+// Test 08 - Comparador != (distinto de)
+luz entrada;
+sensor presencia;
+cuando presencia != 0:
+    encender entrada;
+    esperar 10s;
+    apagar entrada;

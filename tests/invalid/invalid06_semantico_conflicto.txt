@@ -1,0 +1,5 @@
+luz sala;
+sensor ambiente;
+cuando ambiente < 20:
+encender sala;
+apagar sala;

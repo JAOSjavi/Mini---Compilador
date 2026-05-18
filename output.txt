@@ -1,0 +1,105 @@
+============================================================
+COMPILACION EXITOSA
+============================================================
+Entrada : input.txt
+Salida  : C:\Users\Javier\Desktop\Mini - Compilador\output_program.py
+
+-- Fase 1: Analisis Lexico (Tokens) ------------------------
+  LUZ                   'luz'  (linea 3, col 0)
+  ID                    'sala'  (linea 3, col 4)
+  SEMI                  ';'  (linea 3, col 8)
+  LUZ                   'luz'  (linea 4, col 0)
+  ID                    'cocina'  (linea 4, col 4)
+  SEMI                  ';'  (linea 4, col 10)
+  SENSOR                'sensor'  (linea 5, col 0)
+  ID                    'temperatura'  (linea 5, col 7)
+  ASSIGN                '='  (linea 5, col 19)
+  NUMBER                '10'  (linea 5, col 21)
+  SEMI                  ';'  (linea 5, col 23)
+  SENSOR                'sensor'  (linea 6, col 0)
+  ID                    'movimiento'  (linea 6, col 7)
+  ASSIGN                '='  (linea 6, col 18)
+  NUMBER                '1'  (linea 6, col 20)
+  SEMI                  ';'  (linea 6, col 21)
+  CUANDO                'cuando'  (linea 8, col 0)
+  ID                    'temperatura'  (linea 8, col 7)
+  LT                    '<'  (linea 8, col 19)
+  NUMBER                '15'  (linea 8, col 21)
+  AND                   'y'  (linea 8, col 24)
+  ID                    'movimiento'  (linea 8, col 26)
+  EQ                    '=='  (linea 8, col 37)
+  NUMBER                '1'  (linea 8, col 40)
+  COLON                 ':'  (linea 8, col 41)
+  ENCENDER              'encender'  (linea 9, col 4)
+  ID                    'sala'  (linea 9, col 13)
+  SEMI                  ';'  (linea 9, col 17)
+  ENCENDER              'encender'  (linea 10, col 4)
+  ID                    'cocina'  (linea 10, col 13)
+  SEMI                  ';'  (linea 10, col 19)
+  ESPERAR               'esperar'  (linea 11, col 4)
+  NUMBER                '10'  (linea 11, col 12)
+  s                     's'  (linea 11, col 14)
+  SEMI                  ';'  (linea 11, col 15)
+  APAGAR                'apagar'  (linea 12, col 4)
+  ID                    'cocina'  (linea 12, col 11)
+  SEMI                  ';'  (linea 12, col 17)
+  AJUSTAR               'ajustar'  (linea 13, col 4)
+  ID                    'sala'  (linea 13, col 12)
+  A                     'a'  (linea 13, col 17)
+  NUMBER                '50'  (linea 13, col 19)
+  PORCENTAJE            '%'  (linea 13, col 21)
+  SEMI                  ';'  (linea 13, col 22)
+
+-- Fase 2: Analisis Sintactico (AST) -----------------------
+  Program
+    DeviceDecl  luz sala
+    DeviceDecl  luz cocina
+    DeviceDecl  sensor temperatura = 10
+    DeviceDecl  sensor movimiento = 1
+    Rule
+      condition:
+        AndCondition
+          SimpleCondition  temperatura < 15
+          SimpleCondition  movimiento == 1
+      actions:
+        DeviceAction  encender sala
+        DeviceAction  encender cocina
+        WaitAction  10s
+        DeviceAction  apagar cocina
+        AdjustAction  sala a 50%
+
+-- Fase 3: Analisis Semantico (Tabla de Simbolos) ----------
+  sala                  luz
+  cocina                luz
+  temperatura           sensor
+  movimiento            sensor
+
+-- Codigo Intermedio (IR/TAC) ------------------------------
+  ('DECLARE', 'luz', 'sala', None)
+  ('DECLARE', 'luz', 'cocina', None)
+  ('DECLARE', 'sensor', 'temperatura', '10')
+  ('DECLARE', 'sensor', 'movimiento', '1')
+  ('RULE_START', '(temperatura < 15) and (movimiento == 1)')
+  ('ACT', 'encender', 'sala')
+  ('ACT', 'encender', 'cocina')
+  ('WAIT', '10')
+  ('ACT', 'apagar', 'cocina')
+  ('ADJUST', 'sala', '50')
+  ('RULE_END',)
+
+-- Codigo Python Generado ----------------------------------
+import time
+
+sala = False      # luz: apagada por defecto
+sala_brillo = 100  # brillo inicial al 100%
+cocina = False      # luz: apagada por defecto
+temperatura = 10         # sensor: valor inicial
+movimiento = 1         # sensor: valor inicial
+
+if (temperatura < 15) and (movimiento == 1):
+    sala = True
+    cocina = True
+    time.sleep(10)
+    cocina = False
+    sala_brillo = 50
+

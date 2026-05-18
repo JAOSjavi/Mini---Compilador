@@ -1,0 +1,6 @@
+// Test 09 - Condicion compuesta AND (y)
+luz salon;
+sensor luminosidad;
+sensor movimiento;
+cuando luminosidad < 25 y movimiento > 0:
+    encender salon;

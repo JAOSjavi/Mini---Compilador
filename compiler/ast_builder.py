@@ -1,4 +1,4 @@
-from antlr4 import ParseTreeVisitor
+from generated.gramaticaVisitor import gramaticaVisitor
 
 from compiler.ast_nodes import (
     AdjustAction,
@@ -13,8 +13,8 @@ from compiler.ast_nodes import (
     WaitAction,
 )
 
-
-class ASTBuilder(ParseTreeVisitor):
+#Aqui se aplica el patron Visitor
+class ASTBuilder(gramaticaVisitor):
     """Construye el AST desde el árbol de parseo ANTLR4."""
 
     # ── Programa ────────────────────────────────────────────

@@ -13,9 +13,10 @@ sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding="utf-8", errors="repla
 from antlr4 import CommonTokenStream, FileStream, Token
 from antlr4.error.ErrorListener import ErrorListener
 
-from semantic_analyzer.ir_generator import IRGenerator
+from ir.ir_generator import IRGenerator
 from codegen.python_generator import PythonGenerator
 from compiler.ast_builder import ASTBuilder
+from compiler.device_collector import collect_devices
 from compiler.ast_nodes import (
     AdjustAction, AndCondition, DeviceAction, DeviceDecl,
     OrCondition, PrintAction, Program, Rule, SimpleCondition, WaitAction,
@@ -151,7 +152,10 @@ def compile_source(input_path: Path):
     if all_parse_errors:
         raise ValueError("\n".join(all_parse_errors))
 
-    # Fase 3: Construccion del AST
+    # Fase 3 (Listener): primer recorrido reactivo — recolecta dispositivos
+    declared_devices = collect_devices(tree)
+
+    # Fase 3 (Visitor): construccion del AST
     ast = ASTBuilder().visit(tree)
 
     # Fase 4: Analisis Semantico
@@ -163,7 +167,7 @@ def compile_source(input_path: Path):
     # Fase 6: Traduccion a Python
     python_code = PythonGenerator().generate(ir)
 
-    return python_code, ir, symbol_table.all_symbols(), token_list, ast
+    return python_code, ir, symbol_table.all_symbols(), token_list, ast, declared_devices
 
 
 # ── Utilidades de salida ─────────────────────────────────────
@@ -171,7 +175,7 @@ def _write_log(message: str):
     OUTPUT_LOG.write_text(message, encoding="utf-8")
 
 
-def _build_log(input_file, python_code, ir, symbols, token_list, ast) -> str:
+def _build_log(input_file, python_code, ir, symbols, token_list, ast, declared_devices) -> str:
     sep = "=" * 60
     lines = [
         sep,
@@ -187,7 +191,14 @@ def _build_log(input_file, python_code, ir, symbols, token_list, ast) -> str:
 
     lines += [
         "",
-        "-- Fase 2: Analisis Sintactico (AST) " + "-" * 23,
+        "-- Fase 2a: Listener — Dispositivos recolectados " + "-" * 11,
+    ]
+    for kind, name in declared_devices:
+        lines.append(f"  enterDecl  {kind:<8}  {name}")
+
+    lines += [
+        "",
+        "-- Fase 2b: Visitor — Arbol Sintactico Abstracto (AST) " + "-" * 5,
     ]
     lines.extend(_format_ast(ast, indent=1))
 
@@ -226,9 +237,9 @@ def main():
         sys.exit(1)
 
     try:
-        python_code, ir, symbols, token_list, ast = compile_source(input_file)
+        python_code, ir, symbols, token_list, ast, declared_devices = compile_source(input_file)
         OUTPUT_PROGRAM.write_text(python_code, encoding="utf-8")
-        log = _build_log(input_file, python_code, ir, symbols, token_list, ast)
+        log = _build_log(input_file, python_code, ir, symbols, token_list, ast, declared_devices)
         _write_log(log + "\n")
         print(log)
 

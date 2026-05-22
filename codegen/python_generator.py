@@ -50,19 +50,24 @@ class PythonGenerator:
             if op == "RULE_START":
                 _, cond_str = instr
                 lines.append(f"if {cond_str}:")
+                lines.append(f'    print("[regla activa] condicion: {cond_str}")')
                 idx += 1
                 while idx < len(ir) and ir[idx][0] != "RULE_END":
                     inner = ir[idx]
                     if inner[0] == "ACT":
                         _, action, target = inner
                         py_val = "True" if action == "encender" else "False"
+                        estado = "ON" if action == "encender" else "OFF"
                         lines.append(f"    {target} = {py_val}")
+                        lines.append(f'    print("[{action}] {target} -> {estado}")')
                     elif inner[0] == "WAIT":
                         _, secs = inner
+                        lines.append(f'    print("[esperar] {secs}s...")')
                         lines.append(f"    time.sleep({secs})")
                     elif inner[0] == "ADJUST":
                         _, target, pct = inner
                         lines.append(f"    {target}_brillo = {pct}")
+                        lines.append(f'    print("[ajustar] {target} -> {pct}%")')
                     elif inner[0] == "PRINT":
                         _, msg = inner
                         lines.append(f"    print({msg})")

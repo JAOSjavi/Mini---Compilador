@@ -50,7 +50,13 @@ Salida  : C:\Users\Javier\Desktop\Mini - Compilador\output_program.py
   PORCENTAJE            '%'  (linea 13, col 21)
   SEMI                  ';'  (linea 13, col 22)
 
--- Fase 2: Analisis Sintactico (AST) -----------------------
+-- Fase 2a: Listener — Dispositivos recolectados -----------
+  enterDecl  luz       sala
+  enterDecl  luz       cocina
+  enterDecl  sensor    temperatura
+  enterDecl  sensor    movimiento
+
+-- Fase 2b: Visitor — Arbol Sintactico Abstracto (AST) -----
   Program
     DeviceDecl  luz sala
     DeviceDecl  luz cocina
@@ -97,9 +103,15 @@ temperatura = 10         # sensor: valor inicial
 movimiento = 1         # sensor: valor inicial
 
 if (temperatura < 15) and (movimiento == 1):
+    print("[regla activa] condicion: (temperatura < 15) and (movimiento == 1)")
     sala = True
+    print("[encender] sala -> ON")
     cocina = True
+    print("[encender] cocina -> ON")
+    print("[esperar] 10s...")
     time.sleep(10)
     cocina = False
+    print("[apagar] cocina -> OFF")
     sala_brillo = 50
+    print("[ajustar] sala -> 50%")
 
